@@ -92,7 +92,7 @@
   function dataDe(v) {
     if (v == null || v === '') return '';
     if (typeof v === 'number') { if (v < 36526) return ''; return iso(new Date(Date.UTC(1899, 11, 30) + Math.round(v) * 864e5)); }
-    const m = String(v).match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/); if (m && +m[3] >= 2000) return `${m[3]}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}`;
+    const m = String(v).match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/); if (m && +m[3] >= 2000) { let d = +m[1], mo = +m[2]; if (mo > 12 && d <= 12) [d, mo] = [mo, d]; if (mo > 12 || d > 31) return ''; return `${m[3]}-${String(mo).padStart(2, '0')}-${String(d).padStart(2, '0')}`; }
     const n = Number(v); return isFinite(n) ? dataDe(n) : '';
   }
   function mapear(segAtivo, segTxt, ordem, oaeSeg) {

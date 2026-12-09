@@ -62,7 +62,11 @@ def data_de(v):
     if isinstance(v, (int, float)):
         return '' if v < 36526 else (EXCEL0 + dt.timedelta(days=round(v))).date().isoformat()
     m = re.search(r'(\d{1,2})/(\d{1,2})/(\d{4})', str(v))
-    if m and int(m[3]) >= 2000: return f'{m[3]}-{int(m[2]):02d}-{int(m[1]):02d}'
+    if m and int(m[3]) >= 2000:
+        d, mo = int(m[1]), int(m[2])
+        if mo > 12 and d <= 12: d, mo = mo, d  # texto no formato mês/dia/ano (ex.: 11/27/2026)
+        try: return dt.date(int(m[3]), mo, d).isoformat()
+        except ValueError: return ''
     if isinstance(v, (dt.time, dt.timedelta)): return ''
     try: return data_de(float(v))
     except (TypeError, ValueError): return ''
