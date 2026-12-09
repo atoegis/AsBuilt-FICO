@@ -91,9 +91,9 @@ body{background:#eef2f8}
 .ab-semdata{display:inline-block;font-size:13px;font-weight:600;color:var(--warn);background:var(--warn-bg);border:1px solid color-mix(in srgb,var(--warn) 35%,transparent);border-radius:20px;padding:4px 12px;margin-left:auto;margin-right:12px;white-space:nowrap}
 .ab-semdata b{font-weight:800}
 .ab-semdata:empty{display:none}
-#t-oemp .ab-table th{white-space:pre-line;vertical-align:bottom}
-#t-omes .ab-table th{white-space:pre-line;vertical-align:bottom}
-#t-oemp .ab-table th .ab-th{line-height:1.35}
+#t-oemp .ab-table th,#ar-t-oemp .ab-table th{white-space:pre-line;vertical-align:bottom}
+#t-omes .ab-table th,#ar-t-omes .ab-table th{white-space:pre-line;vertical-align:bottom}
+#t-oemp .ab-table th .ab-th,#ar-t-oemp .ab-table th .ab-th{line-height:1.35}
 .ab-btn-img{background:var(--blue);border-color:var(--blue);color:#fff}
 .ab-btn-img:hover{background:var(--navy);border-color:var(--navy)}
 .ab-btn:disabled{opacity:.6;cursor:wait}
@@ -116,19 +116,19 @@ body{background:#eef2f8}
 .ab-row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:stretch}
 .ab-row3{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.7fr);gap:18px;align-items:stretch}
 .ab-ogrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:stretch}
-#card-oemp .ab-scroll{max-height:none}
+#card-oemp .ab-scroll,#ar-card-oemp .ab-scroll{max-height:none}
 @media (max-width:1100px){.ab-ogrid{grid-template-columns:minmax(0,1fr)}}
 .ab-osub{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:stretch}
 .ab-osub .ab-card{min-height:22rem}
-#card-omes .ab-table{font-size:15px}
-#card-omes .ab-table td{padding-block:12px}
-#card-oader .ab-gauges{flex:1;align-content:center}
-#card-oader .ab-gauge svg{max-width:300px!important}
-#card-oader .ab-gauge .gv{font-size:52px;margin-top:-2.6rem}
-#card-oader .ab-gauge .gk{font-size:15px}
-#card-oader .ab-gauge .gs{font-size:14px}
+#card-omes .ab-table,#ar-card-omes .ab-table{font-size:15px}
+#card-omes .ab-table td,#ar-card-omes .ab-table td{padding-block:12px}
+#card-oader .ab-gauges,#ar-card-oader .ab-gauges{flex:1;align-content:center}
+#card-oader .ab-gauge svg,#ar-card-oader .ab-gauge svg{max-width:300px!important}
+#card-oader .ab-gauge .gv,#ar-card-oader .ab-gauge .gv{font-size:52px;margin-top:-2.6rem}
+#card-oader .ab-gauge .gk,#ar-card-oader .ab-gauge .gk{font-size:15px}
+#card-oader .ab-gauge .gs,#ar-card-oader .ab-gauge .gs{font-size:14px}
 .ab-vscroll{max-height:540px;overflow-y:auto;overflow-x:hidden;padding-right:4px}
-@media (max-width:1100px){.ab-row2{grid-template-columns:minmax(0,1fr)}.ab-row3{grid-template-columns:repeat(2,minmax(0,1fr))}.ab-row3 #card-oemp{grid-column:1/-1}}
+@media (max-width:1100px){.ab-row2{grid-template-columns:minmax(0,1fr)}.ab-row3{grid-template-columns:repeat(2,minmax(0,1fr))}.ab-row3 #card-oemp,.ab-row3 #ar-card-oemp{grid-column:1/-1}}
 @media (max-width:700px){.ab-row3,.ab-osub{grid-template-columns:minmax(0,1fr)}}
 .ab-card.alert{border-top-color:var(--bad)}
 .ab-card.accent{border-top-color:var(--orange)}
@@ -281,7 +281,7 @@ body{background:#eef2f8}
 .ab-lay>.ab-card[data-h]>.ab-chart{min-height:120px}
 .ab-lay>.ab-mapcard[data-h]>.ab-map{flex:1 1 0;min-height:0}
 .ab-lay>.ab-fitrow{box-sizing:border-box;height:0;min-height:100%;max-height:none;overflow:auto}
-#card-omes,#card-oader{min-height:22rem}
+#card-omes,#card-oader,#ar-card-omes,#ar-card-oader{min-height:22rem}
 .ab-tab-edit{margin-left:auto;background:transparent;border-style:dashed}
 .ab-tab-edit[aria-pressed=true]{background:var(--orange);border-color:var(--orange);border-style:solid;color:#fff}
 .ab-editbar{display:none;align-items:center;flex-wrap:wrap;gap:10px;margin:0 0 14px;padding:10px 14px;border-radius:12px;background:color-mix(in srgb,var(--orange) 12%,var(--paper));border:1px dashed var(--orange);font-size:14px;color:var(--ink)}
@@ -305,11 +305,11 @@ body{background:#eef2f8}
 .ab-editing .ab-lay>.ab-card>*:not(.ab-lh){pointer-events:none}
 
 .ab-kebab{position:relative;margin-left:8px;flex:none}
-#card-ocurva>.ab-tools{flex-wrap:nowrap}
-#card-ocurva>.ab-tools h3{white-space:nowrap}
-#card-ocurva .ab-semdata,#card-ocurva .ab-per{overflow:hidden;text-overflow:ellipsis;min-width:0}
-#card-ocurva .ab-semdata{margin-left:12px;margin-right:0}
-#card-ocurva .ab-per:empty+.ab-kebab{margin-left:auto}
+#card-ocurva>.ab-tools,#ar-card-ocurva>.ab-tools{flex-wrap:nowrap}
+#card-ocurva>.ab-tools h3,#ar-card-ocurva>.ab-tools h3{white-space:nowrap}
+#card-ocurva .ab-semdata,#card-ocurva .ab-per,#ar-card-ocurva .ab-semdata,#ar-card-ocurva .ab-per{overflow:hidden;text-overflow:ellipsis;min-width:0}
+#card-ocurva .ab-semdata,#ar-card-ocurva .ab-semdata{margin-left:12px;margin-right:0}
+#card-ocurva .ab-per:empty+.ab-kebab,#ar-card-ocurva .ab-per:empty+.ab-kebab{margin-left:auto}
 .ab-kebab-btn{width:30px;height:30px;border-radius:8px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font-size:20px;line-height:1;font-weight:800;cursor:pointer;display:grid;place-items:center}
 .ab-kebab-btn:hover,.ab-kebab-btn[aria-expanded=true]{border-color:var(--blue);color:var(--blue)}
 .ab-kebab-pop{position:absolute;right:0;top:36px;z-index:20;min-width:240px;padding:12px 14px;border-radius:12px;background:var(--paper);border:1px solid var(--line);box-shadow:0 10px 30px rgba(10,30,60,.18);display:flex;flex-direction:column;gap:10px}
@@ -341,6 +341,7 @@ body{background:#eef2f8}
     <button class="ab-tab" role="tab" data-tab="contratadas" id="tab-contratadas"><span class="tnum">1</span>Contratadas</button>
     <button class="ab-tab" role="tab" data-tab="obrigatorios" id="tab-obrigatorios"><span class="tnum">2</span>Documentos obrigatórios</button>
     <button class="ab-tab" role="tab" data-tab="mapa" id="tab-mapa"><span class="tnum">3</span>Mapa de avanço</button>
+    <button class="ab-tab" role="tab" data-tab="araguaia" id="tab-araguaia"><span class="tnum">4</span>Rio Araguaia</button>
     <button class="ab-tab ab-tab-edit ab-noexp" type="button" id="ab-edit" aria-pressed="false" title="Mover e redimensionar os quadros desta página">✎ Editar layout</button>
   </nav>
 
@@ -367,6 +368,15 @@ body{background:#eef2f8}
     <label>Ativo<select id="f-ob-ativo" data-p="ob_ativo" data-k="ativo"></select></label>
     <label class="ab-refwrap-ob">Mês de referência<select id="f-ref-ob"></select></label>
     <button class="ab-btn" id="ab-reset-ob" type="button">Limpar filtros</button>
+    <button class="ab-btn ab-btn-img ab-noexp" type="button" title="Baixa uma imagem PNG do painel como está, com os filtros aplicados">Exportar imagem</button>
+  </div>
+
+  <div class="ab-filters" id="ab-filters-ar" hidden>
+    <label>Empresa responsável<select id="f-ar-emp" data-p="ar_emp" data-k="emp"></select></label>
+    <label>Pacote<select id="f-ar-pac" data-p="ar_pac" data-k="pac"></select></label>
+    <label>Especialidade<select id="f-ar-esp" data-p="ar_esp" data-k="esp"></select></label>
+    <label>Mês de referência<select id="f-ref-ar"></select></label>
+    <button class="ab-btn" id="ab-reset-ar" type="button">Limpar filtros</button>
     <button class="ab-btn ab-btn-img ab-noexp" type="button" title="Baixa uma imagem PNG do painel como está, com os filtros aplicados">Exportar imagem</button>
   </div>
 
@@ -479,6 +489,53 @@ body{background:#eef2f8}
       <div class="ab-card" id="card-oemp">
         <h3 id="h-oemp">Planejado x emitido por empresa</h3>
         <div class="ab-scroll" id="t-oemp" data-source="obrigatorios"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RIO ARAGUAIA (mesmo padrão da aba 2, só obrigatórios do ativo RIO ARAGUAIA, agrupado por especialidade) -->
+  <section id="araguaia" class="ab-page" role="tabpanel" aria-labelledby="tab-araguaia" hidden>
+    <p class="ab-label">Rio Araguaia · documentos obrigatórios</p>
+    <div class="ab-kpis" data-source="obrigatorios">
+      <div class="ab-kpi"><span class="k">Obrigatórios Rio Araguaia</span><span class="v" id="ar-ko-total">—</span><span class="n">na base</span></div>
+      <div class="ab-kpi" style="--kc:var(--good)"><span class="k">Aprovados</span><span class="v" id="ar-ko-real">—</span><span class="n" id="ar-ko-real-p">—</span></div>
+      <div class="ab-kpi" style="--kc:var(--orange)"><span class="k">Em análise</span><span class="v" id="ar-ko-and">—</span><span class="n">pendente CDOC ou Vale</span></div>
+      <div class="ab-kpi" style="--kc:var(--muted-bar)"><span class="k">Não emitidos</span><span class="v" id="ar-ko-ne">—</span><span class="n" id="ar-ko-ne-p">—</span></div>
+      <div class="ab-kpi" style="--kc:var(--navy)"><span class="k">Planejado até o mês</span><span class="v" id="ar-ko-plan">—</span><span class="n" id="ar-ko-plan-n">—</span></div>
+    </div>
+    <div class="ab-ogrid">
+      <div class="ab-card" id="ar-card-ocurva">
+        <div class="ab-tools"><h3 id="ar-h-ocurva">Curva S · Rio Araguaia</h3><span class="ab-semdata" id="ar-o-semdata" title="Documentos com Status Documento = S/data não entram na curva"></span><span class="ab-per" id="ar-o-per"></span><div class="ab-kebab ab-noexp"><button class="ab-kebab-btn" type="button" id="ar-o-menu-btn" aria-haspopup="true" aria-expanded="false" title="Opções do gráfico">⋮</button><div class="ab-kebab-pop" id="ar-o-menu" hidden>
+          <p class="ab-kebab-t">Período do gráfico</p>
+          <label>Início<select id="ar-o-ini"></select></label>
+          <label>Fim<select id="ar-o-fim"></select></label>
+          <button class="ab-btn" type="button" id="ar-o-per-auto">Período automático</button>
+          <hr>
+          <label class="ab-toggle"><input type="checkbox" id="ar-o-tend" checked> Mostrar tendência</label>
+        </div></div></div>
+        <div class="ab-legend" id="ar-l-ocurva"></div>
+        <div class="ab-chart tall dash-skeleton" id="ar-c-ocurva" data-source="obrigatorios"></div>
+      </div>
+      <div class="ab-card" id="ar-card-oativo">
+        <h3>Status por especialidade</h3>
+        <div class="ab-legend" id="ar-l-sdoc4"></div>
+        <div class="ab-chart dash-skeleton" id="ar-c-oativo" data-source="obrigatorios"></div>
+      </div>
+      <div class="ab-osub" id="ar-o-sub">
+        <div class="ab-card" id="ar-card-omes">
+          <h3 id="ar-h-omes">Emissões</h3>
+          <p class="ab-note">Pela data de ação do CDOC.</p>
+          <div class="ab-scroll flat" id="ar-t-omes" data-source="obrigatorios"></div>
+        </div>
+        <div class="ab-card" id="ar-card-oader">
+          <h3>Aderência</h3>
+          <p class="ab-note" id="ar-n-oader">Aprovados em relação ao total. Meta de 80%.</p>
+          <div class="ab-gauges" id="ar-g-oader" data-source="obrigatorios"></div>
+        </div>
+      </div>
+      <div class="ab-card" id="ar-card-oemp">
+        <h3 id="ar-h-oemp">Planejado x emitido por especialidade</h3>
+        <div class="ab-scroll" id="ar-t-oemp" data-source="obrigatorios"></div>
       </div>
     </div>
   </section>
@@ -608,6 +665,7 @@ body{background:#eef2f8}
   const SO_CT = new Set(['ativo']); // filtros que só existem na aba Contratadas
   const selsBD = () => (tab === 'contratadas' ? selBD.filter((x) => CT_F.has(x.dataset.p)) : selBD.filter((x) => !SO_CT.has(x.dataset.p)));
   const selOB = [...document.querySelectorAll('#ab-filters-ob select[data-p]')];
+  const selAR = [...document.querySelectorAll('#ab-filters-ar select[data-p]')];
   // ---------- filtros de múltipla seleção ----------
   const vals = (v) => (Array.isArray(v) ? v : v ? [v] : []);
   const setVals = (p, arr) => dash.setParams({ [p]: arr.length ? arr : null });
@@ -645,24 +703,26 @@ body{background:#eef2f8}
   let oPer = { ini: '', fim: '' }; // período escolhido no menu ⋮ da Curva S ('' = automático)
   try { oPer = Object.assign(oPer, JSON.parse(localStorage.getItem('ab-ocurva-per')) || {}); } catch (e) { /* sem armazenamento */ }
   const oPerSave = () => { try { localStorage.setItem('ab-ocurva-per', JSON.stringify(oPer)); } catch (e) { /* sem armazenamento */ } };
-  const oMenu = $('o-menu'), oMenuBtn = $('o-menu-btn');
+  for (const pre of ['', 'ar-']) { // menu ⋮ da Curva S (aba 2 e aba 4 compartilham período e tendência)
+  const oMenu = $(pre + 'o-menu'), oMenuBtn = $(pre + 'o-menu-btn');
   const oMenuShow = (on) => { oMenu.hidden = !on; oMenuBtn.setAttribute('aria-expanded', String(on)); };
   oMenuBtn.addEventListener('click', (e) => { e.stopPropagation(); oMenuShow(oMenu.hidden); });
   oMenu.addEventListener('click', (e) => e.stopPropagation());
   document.addEventListener('click', () => oMenuShow(false));
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') oMenuShow(false); });
-  for (const k of ['ini', 'fim']) $('o-' + k).addEventListener('change', (e) => { oPer[k] = e.target.value; oPerSave(); dash.setParams({}); });
-  $('o-per-auto').addEventListener('click', () => { oPer = { ini: '', fim: '' }; oPerSave(); dash.setParams({}); });
-  $('o-tend').checked = showTend;
-  $('o-tend').addEventListener('change', (e) => { showTend = e.target.checked; try { localStorage.setItem('ab-tend', showTend ? '1' : '0'); } catch (er) {} dash.setParams({}); });
-  const refSel = [$('f-ref-ob')];
+  for (const k of ['ini', 'fim']) $(pre + 'o-' + k).addEventListener('change', (e) => { oPer[k] = e.target.value; oPerSave(); dash.setParams({}); });
+  $(pre + 'o-per-auto').addEventListener('click', () => { oPer = { ini: '', fim: '' }; oPerSave(); dash.setParams({}); });
+  $(pre + 'o-tend').checked = showTend;
+  $(pre + 'o-tend').addEventListener('change', (e) => { showTend = e.target.checked; try { localStorage.setItem('ab-tend', showTend ? '1' : '0'); } catch (er) {} dash.setParams({}); });
+  }
+  const refSel = [$('f-ref-ob'), $('f-ref-ar')];
   for (const s of refSel) {
     for (let i = OB0; i <= 2027 * 12 + 11; i++) s.append(new Option(mLab(i), mKey(i)));
     s.addEventListener('change', () => dash.setParams({ ref: s.value }));
   }
   const setDefaults = () => dash.setParams({ ref: mKey(Math.min(Math.max(TODAY_M, AX0), 2027 * 12 + 11)) });
   setDefaults();
-  for (const id of ['ab-reset', 'ab-reset-ob']) $(id).addEventListener('click', () => { dash.resetParams(); setDefaults(); });
+  for (const id of ['ab-reset', 'ab-reset-ob', 'ab-reset-ar']) $(id).addEventListener('click', () => { dash.resetParams(); setDefaults(); });
 
   function fillSelect(sel, rows, all) {
     const k = sel.dataset.k;
@@ -711,7 +771,7 @@ body{background:#eef2f8}
 
   // ---------- componentes ----------
   const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
-  [...selBD, ...selOB].forEach(msBuild);
+  [...selBD, ...selOB, ...selAR].forEach(msBuild);
   function legend(box, keys, colorOf, cls) {
     box.replaceChildren(...keys.map((k) => { const s = el('span'); const i = el('i', cls ? cls(k) : ''); i.style.background = colorOf(k); if (cls && cls(k).includes('dash')) i.style.color = colorOf(k); s.append(i, document.createTextNode(k)); return s; }));
   }
@@ -917,7 +977,7 @@ body{background:#eef2f8}
       try { url = await window.htmlToImage.toPng(node, opt); } catch (e) { url = await window.htmlToImage.toPng(node, { ...opt, skipFonts: true }); }
       const aba = (document.querySelector('.ab-tab[aria-selected=true]')?.dataset.tab) || 'painel';
       const ob = aba === 'obrigatorios', p = P();
-      const f = (ob ? ['ob_lote', 'ob_pac', 'ob_emp'] : ['lote', 'pac', 'emp']).flatMap((k) => vals(p[k])).join('_');
+      const f = (ob ? ['ob_lote', 'ob_pac', 'ob_emp'] : aba === 'araguaia' ? ['ar_pac', 'ar_emp', 'ar_esp'] : ['lote', 'pac', 'emp']).flatMap((k) => vals(p[k])).join('_');
       const a = document.createElement('a');
       a.download = ['AsBuilt', aba, f, new Date().toISOString().slice(0, 10)].filter(Boolean).join('_').replace(/[^\w.-]+/g, '') + '.png';
       a.href = url; document.body.append(a); a.click(); a.remove();
@@ -1065,8 +1125,8 @@ body{background:#eef2f8}
     tab = t;
     tabs.forEach((b) => b.setAttribute('aria-selected', String(b.dataset.tab === t)));
     document.querySelectorAll('.ab-page').forEach((s) => { s.hidden = s.id !== t; });
-    const ob = t === 'obrigatorios';
-    $('ab-filters-bd').hidden = ob; $('ab-filters-ob').hidden = !ob; $('ab-kpis').hidden = ob || t === 'mapa' || t === 'contratadas'; $('ct-kpis').hidden = t !== 'contratadas';
+    const ob = t === 'obrigatorios', ar = t === 'araguaia';
+    $('ab-filters-bd').hidden = ob || ar; $('ab-filters-ob').hidden = !ob; $('ab-filters-ar').hidden = !ar; $('ab-kpis').hidden = ob || ar || t === 'mapa' || t === 'contratadas'; $('ct-kpis').hidden = t !== 'contratadas';
     selBD.forEach((x) => { x.closest('label').hidden = t === 'contratadas' ? !CT_F.has(x.dataset.p) : SO_CT.has(x.dataset.p) || (t === 'mapa' && x.dataset.p === 'obr'); });
     document.querySelector('.ab-refwrap-ob').hidden = !ob;
     if (link) dash.setLink(t);
@@ -1082,7 +1142,7 @@ body{background:#eef2f8}
     const ref = refIdx();
     if (tab === 'mapa') { drawMapa(); return; }
 
-    if (tab !== 'obrigatorios') {
+    if (tab !== 'obrigatorios' && tab !== 'araguaia') {
       if (D.status !== 'ok') {
         if (D.status === 'error') document.querySelectorAll('#' + tab + ' .ab-chart, #' + tab + ' .ab-scroll').forEach((b) => { b.classList.remove('dash-skeleton'); const f = el('div', 'ab-fail'); f.append(el('i'), document.createTextNode('Failed to load')); b.replaceChildren(f); });
         return;
@@ -1181,28 +1241,30 @@ body{background:#eef2f8}
     }
 
     // ----- OBRIGATÓRIOS -----
+    const AR = tab === 'araguaia', Q = (id) => (AR ? 'ar-' : '') + id; // aba 4: mesmos quadros com ids prefixados
+    const GK = AR ? 'esp' : 'ativo', GBL = AR ? '(sem especialidade)' : '(sem ativo)', SEL = AR ? selAR : selOB;
     const O = dash.data('obrigatorios');
     if (O.status !== 'ok') {
-      if (O.status === 'error') document.querySelectorAll('#obrigatorios .ab-chart, #obrigatorios .ab-scroll').forEach((b) => { b.classList.remove('dash-skeleton'); const f = el('div', 'ab-fail'); f.append(el('i'), document.createTextNode('Failed to load')); b.replaceChildren(f); });
+      if (O.status === 'error') document.querySelectorAll('#' + tab + ' .ab-chart, #' + tab + ' .ab-scroll').forEach((b) => { b.classList.remove('dash-skeleton'); const f = el('div', 'ab-fail'); f.append(el('i'), document.createTextNode('Failed to load')); b.replaceChildren(f); });
       return;
     }
-    const allO = prep(O.data, true);
-    fillCascade(selOB, selOB, allO);
-    const F = applyF(allO, selOB);
+    const allO = AR ? prep(O.data, true).filter((r) => r.ativo === 'RIO ARAGUAIA') : prep(O.data, true);
+    fillCascade(SEL, SEL, allO);
+    const F = applyF(allO, SEL);
     const n = F.length, real = F.filter((r) => r.real).length, and = F.filter((r) => r.andam).length, ne = n - real - F.filter((r) => r.tram).length; // não emitidos = total − aprovados − em trâmite
     const plan = F.filter((r) => leM(r.plano, ref)).length, apr = F.filter((r) => r.real && leM(r.tend, ref)).length;
-    setText('ko-total', fmt(n)); setText('ko-real', fmt(real)); setText('ko-real-p', pct(real / n) + ' do total'); setText('ko-and', fmt(and));
-    setText('ko-ne', fmt(ne)); setText('ko-ne-p', pct(ne / n) + ' do total'); setText('ko-plan', fmt(plan)); setText('ko-plan-n', 'previstos até ' + mLab(ref));
-    setText('ab-take', n ? `Documentos obrigatórios: ${fmt(real)} de ${fmt(n)} aprovados (${pct(real / n)}). Aderência: ${pct(real / n)} contra meta de 80%.` : 'Nenhum documento obrigatório com os filtros atuais.');
+    setText(Q('ko-total'), fmt(n)); setText(Q('ko-real'), fmt(real)); setText(Q('ko-real-p'), pct(real / n) + ' do total'); setText(Q('ko-and'), fmt(and));
+    setText(Q('ko-ne'), fmt(ne)); setText(Q('ko-ne-p'), pct(ne / n) + ' do total'); setText(Q('ko-plan'), fmt(plan)); setText(Q('ko-plan-n'), 'previstos até ' + mLab(ref));
+    setText('ab-take', n ? `${AR ? 'Rio Araguaia, obrigatórios' : 'Documentos obrigatórios'}: ${fmt(real)} de ${fmt(n)} aprovados (${pct(real / n)}). Aderência: ${pct(real / n)} contra meta de 80%.` : 'Nenhum documento obrigatório com os filtros atuais.');
     const FC = F.filter((r) => r.sdoc !== 'S/data'); // Curva S sem os documentos sem data (Status Documento = S/data)
     const semData = F.length - FC.length;
     { // título da Curva S com o lote e os pacotes filtrados (ex.: "Curva S dos obrigatórios · LOTE 03 · PACOTES 10, 11")
-      const po = P(), lotes = vals(po.ob_lote), pacs = vals(po.ob_pac);
+      const po = P(), lotes = AR ? [] : vals(po.ob_lote), pacs = vals(AR ? po.ar_pac : po.ob_pac);
       const pacTxt = !pacs.length ? '' : pacs.every((x) => /^PACOTE \S+$/.test(x)) && pacs.length > 1
         ? 'PACOTES ' + pacs.map((x) => x.slice(7)).sort((x, y) => parseInt(x) - parseInt(y) || x.localeCompare(y)).join(', ') : pacs.join(', ');
-      setText('h-ocurva', ['Curva S dos obrigatórios', [...lotes].sort().join(', '), pacTxt].filter(Boolean).join(' · '));
+      setText(Q('h-ocurva'), [AR ? 'Curva S · Rio Araguaia' : 'Curva S dos obrigatórios', [...lotes].sort().join(', '), pacTxt].filter(Boolean).join(' · '));
     }
-    $('o-semdata').innerHTML = semData ? `Sem data: <b>${fmt(semData)}</b> ${semData === 1 ? 'documento fora' : 'documentos fora'} da curva` : '';
+    $(Q('o-semdata')).innerHTML = semData ? `Sem data: <b>${fmt(semData)}</b> ${semData === 1 ? 'documento fora' : 'documentos fora'} da curva` : '';
     // eixo de meses: começa no primeiro mês do Realizado (aprovados, pela ação do CDOC) e termina no fim do Planejado/Tendência; sempre inclui o mês de referência
     const mesesR = FC.filter((r) => r.real).map((r) => mIdx(r.cdoc)).filter((m) => m != null);
     const mesesP = FC.flatMap((r) => [mIdx(r.plano), mIdx(r.tendP)]).filter((m) => m != null);
@@ -1219,7 +1281,7 @@ body{background:#eef2f8}
     let iniU = oPer.ini ? mIdx(oPer.ini) : ini, fimU = oPer.fim ? mIdx(oPer.fim) : fim;
     if (iniU > fimU) [iniU, fimU] = [fimU, iniU];
     if (fimU - iniU < 1) fimU = iniU + 1;
-    setText('o-per', oPer.ini || oPer.fim ? mLab(iniU) + ' – ' + mLab(fimU) : ''); $('o-per').title = 'Período escolhido no menu ⋮';
+    setText(Q('o-per'), oPer.ini || oPer.fim ? mLab(iniU) + ' – ' + mLab(fimU) : ''); $(Q('o-per')).title = 'Período escolhido no menu ⋮';
     const idxs = range(iniU, fimU);
     const series = [
       { name: 'Planejado', color: 'var(--ink)', values: cumul(FC, idxs, (r) => r.plano) },
@@ -1227,26 +1289,26 @@ body{background:#eef2f8}
       { name: 'Realizado (aprovado)', color: 'var(--good)', w: 3, values: upTo(cumul(FC, idxs, (r) => r.cdoc, (r) => r.real), idxs, ref) },
       { name: 'Em trâmite', color: 'var(--orange)', values: upTo(cumul(F, idxs, (r) => r.cdoc, (r) => r.tram), idxs, ref) }
     ];
-    legend($('l-ocurva'), series.map((s) => s.name), (k) => series.find((s) => s.name === k).color, () => 'ln');
-    setText('h-omes', 'Emissões');
-    monthCards($('t-omes'), F, ref);
-    gauge($('g-oader'), [{ v: n ? real / n : null, target: 0.8, label: 'Aprovados ÷ total de obrigatórios', color: real / n >= 0.8 ? 'var(--good)' : 'var(--bad)', sub: `${fmt(real)} de ${fmt(n)}` }]); // aderência = % aprovado (finalizado) sobre o total
-    legend($('l-sdoc4'), SDOC, (k) => SDOC_C[k]);
-    hbars($('c-oativo'), groupStatus(F, 'ativo', SDOC, 'sdoc', { blank: '(sem ativo)' }), SDOC, (k) => SDOC_C[k]);
+    legend($(Q('l-ocurva')), series.map((s) => s.name), (k) => series.find((s) => s.name === k).color, () => 'ln');
+    setText(Q('h-omes'), 'Emissões');
+    monthCards($(Q('t-omes')), F, ref);
+    gauge($(Q('g-oader')), [{ v: n ? real / n : null, target: 0.8, label: 'Aprovados ÷ total de obrigatórios', color: real / n >= 0.8 ? 'var(--good)' : 'var(--bad)', sub: `${fmt(real)} de ${fmt(n)}` }]); // aderência = % aprovado (finalizado) sobre o total
+    legend($(Q('l-sdoc4')), SDOC, (k) => SDOC_C[k]);
+    hbars($(Q('c-oativo')), groupStatus(F, GK, SDOC, 'sdoc', { blank: GBL }), SDOC, (k) => SDOC_C[k]);
     // Curva S acompanha a altura do quadro de ativos quando os dois estão lado a lado (recalcula a cada filtro)
-    const lado = $('card-ocurva').offsetTop === $('card-oativo').offsetTop;
-    const svgA = $('c-oativo').querySelector('svg'), hA = svgA ? svgA.getBoundingClientRect().height : 0;
+    const lado = $(Q('card-ocurva')).offsetTop === $(Q('card-oativo')).offsetTop;
+    const svgA = $(Q('c-oativo')).querySelector('svg'), hA = svgA ? svgA.getBoundingClientRect().height : 0;
     const topo = (c, k) => $(k).getBoundingClientRect().top - $(c).getBoundingClientRect().top; // altura do cabeçalho de cada quadro
-    const alvoA = $('card-oativo').dataset.h ? +$('card-oativo').dataset.h - 21 : hA + topo('card-oativo', 'c-oativo'); // altura útil do quadro de ativos
-    const hC = lado ? Math.max($('card-oativo').dataset.h ? 200 : 400, Math.round(alvoA - topo('card-ocurva', 'c-ocurva'))) : 400;
-    lineChart($('c-ocurva'), idxs, series, ref, { labels: true, h: hC });
-    setText('h-oemp', 'Planejado x emitido por empresa até ' + mLab(ref));
+    const alvoA = $(Q('card-oativo')).dataset.h ? +$(Q('card-oativo')).dataset.h - 21 : hA + topo('card-oativo', 'c-oativo'); // altura útil do quadro de ativos
+    const hC = lado ? Math.max($(Q('card-oativo')).dataset.h ? 200 : 400, Math.round(alvoA - topo('card-ocurva', 'c-ocurva'))) : 400;
+    lineChart($(Q('c-ocurva')), idxs, series, ref, { labels: true, h: hC });
+    setText(Q('h-oemp'), 'Planejado x emitido por ' + (AR ? 'especialidade' : 'empresa') + ' até ' + mLab(ref));
     const re = d3.rollups(F, (v) => {
       const pl = v.filter((r) => leM(r.plano, ref)).length, ap = v.filter((r) => r.real && leM(r.tend, ref)).length, tr = v.filter((r) => r.tram && leM(r.cdoc, ref)).length;
-      return { e: v[0].emp || '(sem empresa)', total: v.length, plan: pl, apr: ap, tram: tr, ne: v.length - ap - tr, ad: v.length ? ap / v.length : null }; // aderência = aprovados ÷ total; não emitidos = total − aprovados − em trâmite
-    }, (r) => r.emp).map((x) => x[1]);
+      return { e: (AR ? v[0].esp || GBL : v[0].emp || '(sem empresa)'), total: v.length, plan: pl, apr: ap, tram: tr, ne: v.length - ap - tr, ad: v.length ? ap / v.length : null }; // aderência = aprovados ÷ total; não emitidos = total − aprovados − em trâmite
+    }, (r) => (AR ? r.esp : r.emp)).map((x) => x[1]);
     const s2 = (k) => d3.sum(re, (r) => r[k]);
-    table($('t-oemp'), [{ k: 'e', label: 'Empresa' }, { k: 'total', label: 'Total', num: true, fmt }, { k: 'plan', label: 'Planejado', num: true, fmt }, { k: 'apr', label: 'Aprovados', num: true, fmt }, { k: 'tram', label: 'Em trâmite\n= Reprovados +\nEm análise', num: true, fmt }, { k: 'ne', label: 'Não emitidos', num: true, fmt }, { k: 'ad', label: 'Aderência', num: true, fmt: pct }],
+    table($(Q('t-oemp')), [{ k: 'e', label: AR ? 'Especialidade' : 'Empresa' }, { k: 'total', label: 'Total', num: true, fmt }, { k: 'plan', label: 'Planejado', num: true, fmt }, { k: 'apr', label: 'Aprovados', num: true, fmt }, { k: 'tram', label: 'Em trâmite\n= Reprovados +\nEm análise', num: true, fmt }, { k: 'ne', label: 'Não emitidos', num: true, fmt }, { k: 'ad', label: 'Aderência', num: true, fmt: pct }],
       re, { sort: 'plan', dir: -1, total: { e: 'Total', total: s2('total'), plan: s2('plan'), apr: s2('apr'), tram: s2('tram'), ne: s2('ne'), ad: s2('total') ? s2('apr') / s2('total') : null } });
   }
 
@@ -1353,7 +1415,7 @@ body{background:#eef2f8}
   function drawMapa() {
     const base = baseSel(), met = metSel();
     const isOb = false; // o mapa usa sempre a BD; a base só separa obrigatórios e não obrigatórios
-    $('ab-filters-bd').hidden = false; $('ab-filters-ob').hidden = true;
+    $('ab-filters-bd').hidden = false; $('ab-filters-ob').hidden = true; $('ab-filters-ar').hidden = true;
     document.querySelector('.ab-refwrap-ob').hidden = true;
     const G = geo();
     const D = dash.data(isOb ? 'obrigatorios' : 'documentos');
@@ -1810,6 +1872,7 @@ body{background:#eef2f8}
     visao: [['card-gauges', 6], ['card-concl', 6], ['card-disc', 12], ['card-pac', 12], ['card-ativo', 12]],
     contratadas: [['card-emp', 6], ['card-resumo', 6], ['card-tram', 12]],
     obrigatorios: [['card-ocurva', 6], ['card-oativo', 6], ['card-omes', 3], ['card-oader', 3], ['card-oemp', 6]],
+    araguaia: [['ar-card-ocurva', 6], ['ar-card-oativo', 6], ['ar-card-omes', 3], ['ar-card-oader', 3], ['ar-card-oemp', 6]],
     mapa: [['card-mcurva', 5], ['card-map', 5], ['m-detail', 2], ['card-seglist', 3], ['card-strip', 12], ['card-mdocs', 12]]
   };
   const layLoad = () => { try { return JSON.parse(localStorage.getItem(LAY_KEY)) || {}; } catch (e) { return {}; } };
@@ -1916,7 +1979,7 @@ body{background:#eef2f8}
     const card = h.closest('.ab-card'); card.style.height = ''; delete card.dataset.h; layStore(card.parentElement.dataset.page); relayout();
   });
 
-  showTab(['contratadas', 'obrigatorios', 'mapa'].includes(start) ? start : 'contratadas', false);
+  showTab(['contratadas', 'obrigatorios', 'mapa', 'araguaia'].includes(start) ? start : 'contratadas', false);
   dash.onData(draw);
 })();
 </script>
