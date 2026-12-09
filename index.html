@@ -830,6 +830,37 @@ body{background:#eef2f8}
         .on('pointerleave', hideTip);
     });
   }
+  // barras em pé empilhadas por status, ocupando a largura e a altura pedida (aba 4: status por especialidade)
+  function vbars(box, rows, keys, colorOf, opt = {}) {
+    box.classList.remove('dash-skeleton');
+    if (!rows.length) { box.replaceChildren(el('div', 'ab-empty', 'Nenhum documento com os filtros atuais.')); return; }
+    const W = Math.max(280, box.clientWidth || 600), H = Math.max(220, opt.h || 360);
+    const svg = svgFor(box, W, H);
+    const top = 26, bot = 30;
+    const max = d3.max(rows, (r) => r.total) || 1;
+    const xb = d3.scaleBand(rows.map((r) => r.label), [8, W - 8]).paddingInner(0.28).paddingOuter(0.14);
+    const bw = Math.min(xb.bandwidth(), 170), y = d3.scaleLinear([0, max], [H - bot, top]);
+    for (const t of y.ticks(5)) {
+      svg.append('line').attr('x1', 0).attr('x2', W).attr('y1', y(t)).attr('y2', y(t)).style('stroke', 'var(--line)').style('stroke-dasharray', t ? '2 3' : null);
+    }
+    const g = svg.selectAll('g.col').data(rows).join('g').attr('transform', (d) => `translate(${xb(d.label) + (xb.bandwidth() - bw) / 2},0)`);
+    g.each(function (d) {
+      const sel = d3.select(this); let y0 = H - bot;
+      for (const k of keys) {
+        const v = d.v[k] || 0; if (!v) continue;
+        const h = y(0) - y(v);
+        sel.append('rect').attr('x', 0).attr('y', y0 - h).attr('width', bw).attr('height', Math.max(0, h - (h > 3 ? 1 : 0))).attr('rx', 3).style('fill', colorOf(k));
+        if (h >= 22) sel.append('text').attr('x', bw / 2).attr('y', y0 - h / 2).attr('dy', '.35em').attr('text-anchor', 'middle')
+          .style('font-size', '13px').style('font-weight', 700).style('pointer-events', 'none').style('fill', corClara(colorOf(k)) ? 'var(--ink)' : '#fff').text(fmt(v));
+        y0 -= h;
+      }
+      sel.append('text').attr('class', 'ab-lab').attr('x', bw / 2).attr('y', y0 - 8).attr('text-anchor', 'middle').style('font-size', '14px').text(fmt(d.total));
+      sel.append('text').attr('class', 'ab-tick').attr('x', bw / 2).attr('y', H - bot + 19).attr('text-anchor', 'middle').style('font-size', '13px').style('fill', 'var(--ink)').text(clip(d.label, Math.max(8, Math.floor(xb.bandwidth() / 7))));
+      sel.append('rect').attr('x', 0).attr('y', 0).attr('width', bw).attr('height', H).style('fill', 'transparent')
+        .on('pointermove', (ev) => showTip(ev, d.label, [...keys.filter((k) => d.v[k]).map((k) => [k, fmt(d.v[k]), colorOf(k)]), ['Total', fmt(d.total)]]))
+        .on('pointerleave', hideTip);
+    });
+  }
   function groupStatus(rows, key, keys, field, opt = {}) {
     const m = new Map();
     for (const r of rows) {
@@ -1294,14 +1325,23 @@ body{background:#eef2f8}
     monthCards($(Q('t-omes')), F, ref);
     gauge($(Q('g-oader')), [{ v: n ? real / n : null, target: 0.8, label: 'Aprovados ÷ total de obrigatórios', color: real / n >= 0.8 ? 'var(--good)' : 'var(--bad)', sub: `${fmt(real)} de ${fmt(n)}` }]); // aderência = % aprovado (finalizado) sobre o total
     legend($(Q('l-sdoc4')), SDOC, (k) => SDOC_C[k]);
+    const topo = (c, k) => $(Q(k)).getBoundingClientRect().top - $(Q(c)).getBoundingClientRect().top; // altura do cabeçalho de cada quadro
+    if (AR) { // aba 4: Curva S na altura padrão; barras em pé ocupando todo o quadro de especialidade (mesma altura da curva quando lado a lado)
+      $(Q('c-oativo')).replaceChildren(); // limpa antes de medir: a altura da linha passa a vir só da curva
+      lineChart($(Q('c-ocurva')), idxs, series, ref, { labels: true, h: 400 });
+      const cA = $(Q('card-oativo')), cC = $(Q('card-ocurva'));
+      const ladoA = Math.abs(cC.offsetTop - cA.offsetTop) < 4;
+      const hV = cA.dataset.h ? +cA.dataset.h - 21 - topo('card-oativo', 'c-oativo') : ladoA ? cC.offsetHeight - 21 - topo('card-oativo', 'c-oativo') : 400;
+      vbars($(Q('c-oativo')), groupStatus(F, GK, SDOC, 'sdoc', { blank: GBL }), SDOC, (k) => SDOC_C[k], { h: Math.round(hV) });
+    } else {
     hbars($(Q('c-oativo')), groupStatus(F, GK, SDOC, 'sdoc', { blank: GBL }), SDOC, (k) => SDOC_C[k]);
     // Curva S acompanha a altura do quadro de ativos quando os dois estão lado a lado (recalcula a cada filtro)
     const lado = $(Q('card-ocurva')).offsetTop === $(Q('card-oativo')).offsetTop;
     const svgA = $(Q('c-oativo')).querySelector('svg'), hA = svgA ? svgA.getBoundingClientRect().height : 0;
-    const topo = (c, k) => $(k).getBoundingClientRect().top - $(c).getBoundingClientRect().top; // altura do cabeçalho de cada quadro
     const alvoA = $(Q('card-oativo')).dataset.h ? +$(Q('card-oativo')).dataset.h - 21 : hA + topo('card-oativo', 'c-oativo'); // altura útil do quadro de ativos
     const hC = lado ? Math.max($(Q('card-oativo')).dataset.h ? 200 : 400, Math.round(alvoA - topo('card-ocurva', 'c-ocurva'))) : 400;
     lineChart($(Q('c-ocurva')), idxs, series, ref, { labels: true, h: hC });
+    }
     setText(Q('h-oemp'), 'Planejado x emitido por ' + (AR ? 'especialidade' : 'empresa') + ' até ' + mLab(ref));
     const re = d3.rollups(F, (v) => {
       const pl = v.filter((r) => leM(r.plano, ref)).length, ap = v.filter((r) => r.real && leM(r.tend, ref)).length, tr = v.filter((r) => r.tram && leM(r.cdoc, ref)).length;
